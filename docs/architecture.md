@@ -1,41 +1,39 @@
-# Architektur
+# Architecture
 
-## Geplante Laufzeitarchitektur
+## Planned runtime architecture
 
 ```mermaid
 flowchart TD
-  UI[Svelte-Frontend] -->|REST und SSE| CORE[Rust Core, Axum]
-  CORE -->|interne Chat-Anfrage| AI[Python AI Engine, FastAPI]
-  AI -->|Tool-Aufrufe| CORE
+  UI[Svelte frontend] -->|REST and SSE| CORE[Rust core, Axum]
+  CORE -->|internal chat request| AI[Python AI engine, FastAPI]
+  AI -->|tool calls| CORE
   CORE --> DB[(SQLite)]
-  AI --> LLM[Ollama oder Opt-in Cloud-Provider]
+  AI --> LLM[Ollama or opt-in cloud provider]
 ```
 
-Das Frontend ist ein SvelteKit-Grundgerüst mit clientseitigem Rendering, Tailwind CSS und
-shadcn-svelte. Die beiden Backend-Services liefern derzeit jeweils nur einen Health-Endpunkt; die
-UI ist noch nicht mit ihnen verbunden.
+The frontend is a SvelteKit scaffold with client-side rendering, Tailwind CSS, and shadcn-svelte.
+Both backend services currently provide only a health endpoint; the UI is not connected to them yet.
 
-## Zuständigkeiten
+## Responsibilities
 
-- **Rust Core**: einzige öffentliche API, Validierung, Fachlogik und alleiniger Schreibzugriff auf
-  die Datenbank. Er wird später auch Tool-Schemas bereitstellen und Tool-Aufrufe ausführen.
-- **Python AI Engine**: LLM-Provider, Agent-Loop und Context Retrieval. Sie bleibt zustandslos und
-  greift nicht direkt auf die Datenbank zu.
-- **Frontend**: kommuniziert ausschließlich mit dem Rust Core.
+- **Rust core**: sole public API, validation, business logic, and exclusive write access to the
+  database. It will also provide tool schemas and execute tool calls.
+- **Python AI engine**: LLM providers, agent loop, and context retrieval. It remains stateless and
+  does not access the database directly.
+- **Frontend**: communicates only with the Rust core.
 
-## Lokale Endpunkte
+## Local endpoints
 
-| Service | Lokaler Port | Health-Endpunkt |
+| Service | Local port | Health endpoint |
 | --- | ---: | --- |
-| SvelteKit-Frontend | 5173 (Vite) / 8080 (Compose) | — |
-| Rust Core | 8001 | `/health` |
-| Python AI Engine | 8000 | `/health` |
+| SvelteKit frontend | 5173 (Vite) / 8080 (Compose) | — |
+| Rust core | 8001 | `/health` |
+| Python AI engine | 8000 | `/health` |
 
-Compose liefert das Frontend statisch auf Port 8080 aus und bindet alle Ports ausschließlich an
-`127.0.0.1`. Authentifizierung zwischen den Services, SSE-Verträge, Datenbank und
-Provider-Konfiguration werden ergänzt, wenn die zugehörigen Funktionen implementiert werden.
+Compose serves the frontend statically on port 8080 and binds all ports to `127.0.0.1` only.
+Service authentication, SSE contracts, the database, and provider configuration will be added as
+the corresponding features are implemented.
 
-## Entscheidungen
+## Decisions
 
-Kurze Architekturentscheidungen und ihre Begründungen werden in [`decisions/`](./decisions/)
-festgehalten.
+Short architecture decisions and their rationale are recorded in [`decisions/`](./decisions/).

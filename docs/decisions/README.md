@@ -1,5 +1,5 @@
 # Architecture Decision Records
 
-Lege hier für wichtige Architekturentscheidungen je eine kurze Datei an. Beschreibe darin Kontext,
-Entscheidung und Konsequenzen; ändere abgeschlossene Entscheidungen nicht rückwirkend, sondern
-verweise auf eine neue Entscheidung.
+Create one short file here for each significant architecture decision. Record its context,
+decision, and consequences. Do not edit accepted decisions retroactively; instead, refer to a new
+decision.

@@ -1,42 +1,40 @@
 # RaccOS
 
-RaccOS ist eine local-first Personal-AI-Plattform für Aufgaben, Projekte und Routinen. Der
-Assistent Racker soll natürliche Sprache nutzen, um kontrolliert mit den eigenen Daten zu arbeiten.
+RaccOS is a local-first personal AI platform for tasks, projects, and routines. Its assistant,
+Racker, uses natural language to work with personal data and perform controlled actions.
 
-Der Projektplan liegt in [`plan.md`](./plan.md). Dieses Repository enthält zunächst das
-Entwicklungsgerüst: ein Svelte-Frontend sowie einen Rust-Core und einen zustandslosen
-Python-AI-Service mit je einem Health-Endpunkt. Fachlogik, Datenbank und LLM-Integration kommen
-später.
+This repository currently contains the initial scaffolding: a Svelte frontend, a Rust core, and a
+stateless Python AI service, each with a basic health endpoint. Business logic, the database, and
+LLM integration will come later.
 
-## Architektur im Überblick
+## Architecture at a glance
 
-- **Rust (`backend/`)**: API, Fachlogik und künftig alleiniger Besitzer der Datenbank.
-- **Python (`ai-service/`)**: künftig LLM-Anbindung und Agent-Loop; bleibt zustandslos.
-- **SvelteKit (`frontend/`)**: TypeScript-Frontend mit Tailwind CSS und shadcn-svelte.
-- Das Frontend spricht später ausschließlich mit Rust. Die AI Engine wird nicht direkt vom
-  Frontend angesprochen.
+- **Rust (`backend/`)**: API, business logic, and eventually the sole owner of the database.
+- **Python (`ai-service/`)**: future LLM integration and agent loop; remains stateless.
+- **SvelteKit (`frontend/`)**: TypeScript frontend with Tailwind CSS and shadcn-svelte.
+- The frontend will communicate only with Rust. It will not call the AI Engine directly.
 
-Mehr Details und das Service-Diagramm stehen in [`docs/architecture.md`](./docs/architecture.md).
+See [`docs/architecture.md`](./docs/architecture.md) for details and the service diagram.
 
-## Voraussetzungen
+## Requirements
 
-- Rust stable mit `rustfmt` und `clippy` (über [rustup](https://rustup.rs/))
+- Rust stable with `rustfmt` and `clippy` (via [rustup](https://rustup.rs/))
 - Python 3.14+
 - [uv](https://docs.astral.sh/uv/)
-- [Bun](https://bun.sh/) (aktuelle Version)
-- Optional: Docker Engine und Docker Compose
+- [Bun](https://bun.sh/) (current release)
+- Optional: Docker Engine and Docker Compose
 
-## Lokal starten
+## Run locally
 
-### Rust-Backend
+### Rust backend
 
 ```bash
 cargo run -p raccos-backend
 ```
 
-Aufruf: `http://localhost:8001/health`
+Health endpoint: `http://localhost:8001/health`
 
-Nützliche Checks:
+Useful checks:
 
 ```bash
 cargo fmt --all -- --check
@@ -44,9 +42,9 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
 
-### Python-AI-Service
+### Python AI service
 
-Im Repository-Stamm:
+From the repository root:
 
 ```bash
 uv lock
@@ -54,9 +52,9 @@ uv sync --all-packages --all-groups
 uv run --package raccos-ai-service uvicorn raccos_ai.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Aufruf: `http://localhost:8000/health`
+Health endpoint: `http://localhost:8000/health`
 
-Nützliche Checks:
+Useful checks:
 
 ```bash
 uv run --package raccos-ai-service ruff check ai-service
@@ -64,12 +62,11 @@ uv run --package raccos-ai-service ty check ai-service/src
 uv run --package raccos-ai-service pytest ai-service/tests
 ```
 
-Die `uv.lock`- und `Cargo.lock`-Dateien werden von den jeweiligen Werkzeugen erzeugt und sollten
-ins Git aufgenommen werden, sobald sie vorhanden sind.
+Commit the generated `uv.lock` and `Cargo.lock` files to Git.
 
-### Svelte-Frontend
+### Svelte frontend
 
-Im Repository-Stamm:
+From the repository root:
 
 ```bash
 cd frontend
@@ -77,7 +74,7 @@ bun install
 bun run dev
 ```
 
-Die lokale URL ist standardmäßig `http://localhost:5173`. Für Checks:
+The local URL is `http://localhost:5173` by default. Run checks with:
 
 ```bash
 bun run check
@@ -85,32 +82,31 @@ bun run lint
 bun run build
 ```
 
-Die erzeugte `bun.lock` sollte ins Git aufgenommen werden. Neue shadcn-svelte-Komponenten kannst du
-zum Beispiel mit `bunx shadcn-svelte@latest add button` hinzufügen.
+Commit the generated `bun.lock` file. Add shadcn-svelte components with a command such as
+`bunx shadcn-svelte@latest add button`.
 
-## Mit Docker Compose starten
+## Start with Docker Compose
 
 ```bash
 cp .env.example .env
 docker compose up --build
 ```
 
-Die Dienste werden nur an localhost gebunden:
+The services bind to localhost only:
 
-- Svelte-Frontend: `http://localhost:8080`
+- Svelte frontend: `http://localhost:8080`
 - Rust: `http://localhost:8001/health`
 - Python: `http://localhost:8000/health`
 
-## Repository-Struktur
+## Repository structure
 
 ```text
 .
-├── frontend/         SvelteKit, Bun, Tailwind CSS und shadcn-svelte
-├── ai-service/       Python-Service, uv-Projekt und Dockerfile
-├── backend/          Rust-Crate und Dockerfile
-├── docs/             Architektur und technische Entscheidungen
-├── Cargo.toml        Cargo-Workspace
-├── compose.yaml      lokale Container-Orchestrierung
-├── plan.md           Projektumfang und Produktplan
-└── pyproject.toml    uv-Workspace
+├── frontend/         SvelteKit, Bun, Tailwind CSS, and shadcn-svelte
+├── ai-service/       Python service, uv project, and Dockerfile
+├── backend/          Rust crate and Dockerfile
+├── docs/             Architecture and technical decisions
+├── Cargo.toml        Cargo workspace
+├── compose.yaml      Local container orchestration
+└── pyproject.toml    uv workspace
 ```

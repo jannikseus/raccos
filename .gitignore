@@ -35,6 +35,9 @@ build/
 *.sqlite3
 *.sqlite3-*
 
+# Personal planning notes
+/plan.md
+
 # Editors and operating systems
 .idea/
 .vscode/
