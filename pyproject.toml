@@ -1,0 +1,11 @@
+[project]
+name = "raccos-workspace"
+version = "0.1.0"
+description = "Python workspace for RaccOS services"
+requires-python = ">=3.14"
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["ai-service"]
