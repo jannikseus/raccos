@@ -4,15 +4,15 @@
 
 ```mermaid
 flowchart TD
-  UI[Svelte frontend] -->|REST and SSE| CORE[Rust core, Axum]
-  CORE -->|internal chat request| AI[Python AI engine, FastAPI]
+  UI[raccos-ui] -->|REST and SSE| CORE[raccos-core, Rust, Axum]
+  CORE -->|internal chat request| AI[raccos-ai, Python, FastAPI]
   AI -->|tool calls| CORE
   CORE --> DB[(SQLite)]
   AI --> LLM[Ollama or opt-in cloud provider]
 ```
 
-The frontend is a SvelteKit scaffold with client-side rendering, Tailwind CSS, and shadcn-svelte.
-Both backend services currently provide only a health endpoint; the UI is not connected to them yet.
+The frontend is a Svelte SPA built with Vite, Tailwind CSS, and shadcn-svelte. Both backend services
+currently provide only a health endpoint; the UI is not connected to them yet.
 
 ## Responsibilities
 
@@ -22,11 +22,16 @@ Both backend services currently provide only a health endpoint; the UI is not co
   does not access the database directly.
 - **Frontend**: communicates only with the Rust core.
 
+The Rust core and Python AI engine communicate over HTTP for the MVP. Their process boundary keeps
+AI/provider code separate and makes local and Docker execution predictable. PyO3 and RustPython
+can be considered later for in-process performance or packaging scenarios, but they would blur the
+services' responsibilities and are not needed for tool calling or agent orchestration.
+
 ## Local endpoints
 
 | Service | Local port | Health endpoint |
 | --- | ---: | --- |
-| SvelteKit frontend | 5173 (Vite) / 8080 (Compose) | — |
+| Svelte frontend | 5173 (Vite) / 8080 (Compose) | — |
 | Rust core | 8001 | `/health` |
 | Python AI engine | 8000 | `/health` |
 

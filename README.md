@@ -9,9 +9,9 @@ LLM integration will come later.
 
 ## Architecture at a glance
 
-- **Rust (`backend/`)**: API, business logic, and eventually the sole owner of the database.
-- **Python (`ai-service/`)**: future LLM integration and agent loop; remains stateless.
-- **SvelteKit (`frontend/`)**: TypeScript frontend with Tailwind CSS and shadcn-svelte.
+- **Rust (`raccos-core/`)**: API, business logic, and eventually the sole owner of the database.
+- **Python (`raccos-ai/`)**: future LLM integration and agent loop; remains stateless.
+- **Svelte (`raccos-ui/`)**: TypeScript SPA built with Vite, Tailwind CSS, and shadcn-svelte.
 - The frontend will communicate only with Rust. It will not call the AI Engine directly.
 
 See [`docs/architecture.md`](./docs/architecture.md) for details and the service diagram.
@@ -29,7 +29,7 @@ See [`docs/architecture.md`](./docs/architecture.md) for details and the service
 ### Rust backend
 
 ```bash
-cargo run -p raccos-backend
+cargo run -p raccos-core
 ```
 
 Health endpoint: `http://localhost:8001/health`
@@ -49,7 +49,7 @@ From the repository root:
 ```bash
 uv lock
 uv sync --all-packages --all-groups
-uv run --package raccos-ai-service uvicorn raccos_ai.main:app --reload --host 0.0.0.0 --port 8000
+uv run --package raccos-ai uvicorn raccos_ai.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 Health endpoint: `http://localhost:8000/health`
@@ -57,9 +57,9 @@ Health endpoint: `http://localhost:8000/health`
 Useful checks:
 
 ```bash
-uv run --package raccos-ai-service ruff check ai-service
-uv run --package raccos-ai-service ty check ai-service/src
-uv run --package raccos-ai-service pytest ai-service/tests
+uv run --package raccos-ai ruff check raccos-ai
+uv run --package raccos-ai ty check raccos-ai/src
+uv run --package raccos-ai pytest raccos-ai/tests
 ```
 
 Commit the generated `uv.lock` and `Cargo.lock` files to Git.
@@ -69,7 +69,7 @@ Commit the generated `uv.lock` and `Cargo.lock` files to Git.
 From the repository root:
 
 ```bash
-cd frontend
+cd raccos-ui
 bun install
 bun run dev
 ```
@@ -85,26 +85,25 @@ bun run build
 Commit the generated `bun.lock` file. Add shadcn-svelte components with a command such as
 `bunx shadcn-svelte@latest add button`.
 
-## Start with Docker Compose
+## Docker Compose
 
 ```bash
-cp .env.example .env
 docker compose up --build
 ```
 
-The services bind to localhost only:
-
-- Svelte frontend: `http://localhost:8080`
-- Rust: `http://localhost:8001/health`
-- Python: `http://localhost:8000/health`
+This starts the containerized stack for local integration checks. The ports bind to localhost only.
+For individual development servers, lifecycle commands, and deployment readiness, see
+[`docs/operations.md`](./docs/operations.md).
 
 ## Repository structure
 
 ```text
 .
-├── frontend/         SvelteKit, Bun, Tailwind CSS, and shadcn-svelte
-├── ai-service/       Python service, uv project, and Dockerfile
-├── backend/          Rust crate and Dockerfile
+├── raccos-ui/        Svelte, Vite, Bun, Tailwind CSS, and shadcn-svelte
+├── raccos-ai/        Python service, uv project, and Dockerfile
+├── raccos-core/      Rust crate and Dockerfile
+├── contracts/        API and generated type contracts
+├── infrastructure/   Deployment and infrastructure configuration
 ├── docs/             Architecture and technical decisions
 ├── Cargo.toml        Cargo workspace
 ├── compose.yaml      Local container orchestration

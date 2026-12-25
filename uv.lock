@@ -4,7 +4,7 @@ requires-python = ">=3.14"
 
 [manifest]
 members = [
-    "raccos-ai-service",
+    "raccos-ai",
     "raccos-workspace",
 ]
 
@@ -395,9 +395,9 @@ wheels = [
 ]
 
 [[package]]
-name = "raccos-ai-service"
+name = "raccos-ai"
 version = "0.1.0"
-source = { editable = "ai-service" }
+source = { editable = "raccos-ai" }
 dependencies = [
     { name = "fastapi" },
     { name = "uvicorn", extra = ["standard"] },

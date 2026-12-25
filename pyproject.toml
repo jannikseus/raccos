@@ -8,4 +8,4 @@ requires-python = ">=3.14"
 package = false
 
 [tool.uv.workspace]
-members = ["ai-service"]
+members = ["raccos-ai"]

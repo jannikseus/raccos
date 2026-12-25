@@ -9,7 +9,6 @@ target
 **/target
 node_modules
 dist
-**/.svelte-kit
 **/build
 *.db
 *.sqlite

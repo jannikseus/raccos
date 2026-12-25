@@ -21,10 +21,9 @@ htmlcov/
 /target/
 **/target/
 
-# Frontend
+# UI
 node_modules/
 dist/
-.svelte-kit/
 build/
 
 # Local data

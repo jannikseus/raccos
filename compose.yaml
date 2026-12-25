@@ -1,23 +1,23 @@
 services:
-  frontend:
+  raccos-ui:
     build:
       context: .
-      dockerfile: frontend/Dockerfile
+      dockerfile: raccos-ui/Dockerfile
     ports:
       - "127.0.0.1:8080:80"
 
-  backend:
+  raccos-core:
     build:
       context: .
-      dockerfile: backend/Dockerfile
+      dockerfile: raccos-core/Dockerfile
     environment:
       RUST_LOG: ${RUST_LOG:-info}
     ports:
       - "127.0.0.1:8001:8001"
 
-  ai-service:
+  raccos-ai:
     build:
       context: .
-      dockerfile: ai-service/Dockerfile
+      dockerfile: raccos-ai/Dockerfile
     ports:
       - "127.0.0.1:8000:8000"
